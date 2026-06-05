@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collecte des rapports scolaires — Circonscription Scolaire</title>
+  <link rel="stylesheet" href="assets/css/officiel.css" />
+  <style>
+    .accueil { font-family: Arial, Helvetica, sans-serif; }
+    .hero { background: #1f3b57; color: #fff; padding: 28px 20px; text-align: center; }
+    .hero img { max-width: 560px; width: 100%; background:#fff; padding:8px; border-radius:6px;}
+    .cartes { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; padding: 28px 16px; }
+    .carte { background: #fff; border: 1px solid #d3d7db; border-radius: 10px; padding: 22px; width: 280px;
+             text-align: center; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+    .carte h2 { margin: 6px 0; }
+    .carte a { display: inline-block; margin-top: 12px; padding: 10px 18px; border-radius: 6px;
+               text-decoration: none; color: #fff; background: var(--benin-green); font-weight: bold; }
+    .carte.dash a { background: #2e6da4; }
+  </style>
+</head>
+<body class="accueil">
+  <div class="hero">
+    <img src="assets/img/header-officiel.jpg" alt="MEMP — République du Bénin" />
+    <h1>Plateforme de collecte des rapports de fin d'année</h1>
+    <p>Circonscription Scolaire — saisie en ligne et tableau de bord centralisé</p>
+  </div>
+
+  <div class="cartes">
+    <div class="carte">
+      <h2>École Primaire</h2>
+      <p>Fiche de fin d'année des écoles primaires (EP).</p>
+      <a href="ep.html">Remplir la fiche EP</a>
+    </div>
+    <div class="carte">
+      <h2>École Maternelle</h2>
+      <p>Fiche de fin d'année des écoles maternelles (EM).</p>
+      <a href="em.html">Remplir la fiche EM</a>
+    </div>
+    <div class="carte dash">
+      <h2>Circonscription</h2>
+      <p>Tableau de bord centralisé et filtres statistiques.</p>
+      <a href="dashboard.html">Ouvrir le tableau de bord</a>
+    </div>
+  </div>
+</body>
+</html>

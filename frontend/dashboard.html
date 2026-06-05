@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau de bord — Circonscription Scolaire</title>
+  <link rel="stylesheet" href="assets/css/officiel.css" />
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background: #f4f5f7; }
+    .conteneur { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .filtres { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; background:#fff;
+               padding: 14px; border-radius: 8px; border:1px solid #e0e0e0; }
+    .filtres label { display:flex; flex-direction:column; font-size: 13px; gap: 3px; }
+    .filtres select, .filtres input { padding: 7px; border:1px solid #ccc; border-radius:5px; }
+    .kpis { display:flex; gap:14px; flex-wrap:wrap; margin:16px 0; }
+    .kpi { background:#fff; border:1px solid #e0e0e0; border-radius:8px; padding:14px 18px; min-width:140px; }
+    .kpi .n { font-size: 26px; font-weight: bold; color:#1f3b57; }
+    table.liste { width:100%; border-collapse: collapse; background:#fff; }
+    table.liste th, table.liste td { border:1px solid #e3e3e3; padding:8px 10px; text-align:left; font-size:14px; }
+    table.liste th { background:#1f3b57; color:#fff; }
+    .badge { padding:2px 8px; border-radius: 10px; font-size:12px; color:#fff; }
+    .EP { background:#2e6da4; } .EM { background:#7b4fa0; }
+  </style>
+</head>
+<body>
+  <div class="conteneur">
+    <h1>Tableau de bord de la Circonscription Scolaire</h1>
+    <p><a href="index.html">← Accueil</a></p>
+
+    <div class="filtres">
+      <label>Type
+        <select id="f-type">
+          <option value="">Tous</option>
+          <option value="EP">Primaire (EP)</option>
+          <option value="EM">Maternelle (EM)</option>
+        </select>
+      </label>
+      <label>Statut
+        <select id="f-statut">
+          <option value="">Tous</option>
+          <option>Public</option>
+          <option>Privé</option>
+          <option>Communautaire</option>
+        </select>
+      </label>
+      <label>Commune
+        <input id="f-commune" placeholder="ex. Cotonou" />
+      </label>
+      <button class="btn-primaire" onclick="charger()">Filtrer</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="n" id="kpi-total">0</div><div>Écoles</div></div>
+      <div class="kpi"><div class="n" id="kpi-ep">0</div><div>Primaires (EP)</div></div>
+      <div class="kpi"><div class="n" id="kpi-em">0</div><div>Maternelles (EM)</div></div>
+    </div>
+
+    <table class="liste">
+      <thead>
+        <tr><th>#</th><th>Type</th><th>Nom de l'école</th><th>Statut</th>
+            <th>Commune</th><th>Département</th><th>Création</th></tr>
+      </thead>
+      <tbody id="corps"><tr><td colspan="7">Chargement…</td></tr></tbody>
+    </table>
+  </div>
+
+  <script src="assets/js/api.js"></script>
+  <script>
+    async function charger() {
+      const filtres = {
+        type_ecole: document.getElementById("f-type").value,
+        statut: document.getElementById("f-statut").value,
+        commune: document.getElementById("f-commune").value,
+      };
+      const corps = document.getElementById("corps");
+      try {
+        const ecoles = await API.listerEcoles(filtres);
+        document.getElementById("kpi-total").textContent = ecoles.length;
+        document.getElementById("kpi-ep").textContent = ecoles.filter((e) => e.type_ecole === "EP").length;
+        document.getElementById("kpi-em").textContent = ecoles.filter((e) => e.type_ecole === "EM").length;
+        corps.innerHTML = ecoles.length
+          ? ecoles.map((e) => `
+            <tr>
+              <td>${e.id}</td>
+              <td><span class="badge ${e.type_ecole}">${e.type_ecole}</span></td>
+              <td>${e.nom || ""}</td>
+              <td>${e.statut || ""}</td>
+              <td>${e.commune || ""}</td>
+              <td>${e.departement || ""}</td>
+              <td>${e.annee_creation || ""}</td>
+            </tr>`).join("")
+          : `<tr><td colspan="7">Aucune école pour ces filtres.</td></tr>`;
+      } catch (err) {
+        corps.innerHTML = `<tr><td colspan="7">Erreur : ${err.message}</td></tr>`;
+      }
+    }
+    charger();
+  </script>
+</body>
+</html>

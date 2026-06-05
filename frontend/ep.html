@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiche de fin d'année — École Primaire (EP)</title>
+  <link rel="stylesheet" href="assets/css/officiel.css" />
+</head>
+<body>
+  <!-- Barre d'actions (non imprimée) -->
+  <div class="barre-actions">
+    <span class="titre-app">Saisie en ligne — Fiche EP</span>
+    <a class="btn-clair" href="index.html">Accueil</a>
+    <a class="btn" href="dashboard.html">Tableau de bord</a>
+    <button class="btn" onclick="window.print()">Aperçu / PDF</button>
+    <button class="btn-primaire" type="submit" form="form-ep">Soumettre</button>
+  </div>
+  <div id="message"></div>
+
+  <form id="form-ep" class="page" autocomplete="off">
+    <!-- En-tête officiel (image extraite des documents d'origine) -->
+    <div class="entete-officielle">
+      <img src="assets/img/header-officiel.jpg"
+           alt="Ministère des Enseignements Maternel et Primaire — République du Bénin" />
+    </div>
+    <div class="direction">
+      DIRECTION DE L'ENSEIGNEMENT PPRIMAIRE
+      <span class="tirets">-------------</span>
+    </div>
+
+    <div class="titre-fiche">FICHE DE FIN D'ANNÉE DES ÉCOLES PRIMAIRES</div>
+
+    <div class="annee-scolaire">
+      ANNEE SCOLAIRE : 20<input class="remplir court" name="annee_debut" maxlength="2" /> –
+      20<input class="remplir court" name="annee_fin" maxlength="2" />
+    </div>
+
+    <!-- ===================================================================
+         1. IDENTIFICATION ET LOCALISATION DE L'ECOLE
+         =================================================================== -->
+    <div class="section-titre">
+      <span class="num">1.</span> <span class="lib">Identification et localisation de l'école</span>
+    </div>
+
+    <div class="champ">
+      <span class="label">1.1 Nom de l'école :</span>
+      <input class="remplir" name="nom" required />
+    </div>
+
+    <div class="champ">
+      <span class="label">1.2 Année de création :</span>
+      <span class="cases">
+        <input name="cr1" maxlength="1" /><input name="cr2" maxlength="1" /><input name="cr3" maxlength="1" /><input name="cr4" maxlength="1" />
+      </span>
+      <span class="label">Référence :</span>
+      <input class="remplir" name="reference_creation" />
+    </div>
+
+    <div class="champ">
+      <span class="label">1.3 Année d'extension :</span>
+      <span class="cases">
+        <input name="ex1" maxlength="1" /><input name="ex2" maxlength="1" /><input name="ex3" maxlength="1" /><input name="ex4" maxlength="1" />
+      </span>
+      <span class="label">Référence :</span>
+      <input class="remplir" name="reference_extension" />
+    </div>
+
+    <div class="champ">
+      <span class="label">1.4 Statut :</span>
+      <label class="choix"><input type="radio" name="statut" value="Public" /> Public</label>
+      <label class="choix"><input type="radio" name="statut" value="Privé" /> Privé</label>
+      <label class="choix"><input type="radio" name="statut" value="Communautaire" /> Communautaire</label>
+      <span class="label">Si communautaire, précisez l'initiative :</span>
+      <input class="remplir moyen" name="initiative_communautaire" />
+    </div>
+
+    <div class="champ" style="display:block">
+      <span class="label">1.5 Localisation dans le réseau d'Animation Pédagogique :</span>
+    </div>
+    <div class="champ">
+      <span class="label">i- Circonscription scolaire :</span>
+      <input class="remplir" name="circonscription_nom" />
+    </div>
+    <div class="champ">
+      <span class="label">ii- Zone pédagogique :</span>
+      <input class="remplir" name="zone_nom" />
+      <span class="label">iii- Unité pédagogique :</span>
+      <input class="remplir" name="unite_nom" />
+    </div>
+
+    <div class="champ" style="display:block">
+      <span class="label">1.6 Localisation dans l'administration territoriale :</span>
+    </div>
+    <div class="champ">
+      <span class="label">i- Département :</span>
+      <input class="remplir" name="departement" />
+      <span class="label">ii- Commune :</span>
+      <input class="remplir" name="commune" />
+    </div>
+    <div class="champ">
+      <span class="label">iii- Arrondissement :</span>
+      <input class="remplir" name="arrondissement" />
+      <span class="label">iv- Village ou quartier de ville :</span>
+      <input class="remplir" name="village_quartier" />
+    </div>
+
+    <div class="champ">
+      <span class="label">1.8 Adresse : Boîte Postale :</span>
+      <input class="remplir moyen" name="boite_postale" />
+      <span class="label">Téléphone :</span>
+      <input class="remplir" name="telephone" />
+    </div>
+    <div class="champ">
+      <span class="label">E-mail :</span>
+      <input class="remplir" type="email" name="email" />
+    </div>
+
+    <p class="note-bas">(1) Uniquement pour le privé.</p>
+    <div class="pied-page">Page 1</div>
+  </form>
+
+  <script src="assets/js/calculations.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ep.js"></script>
+</body>
+</html>
