@@ -1,0 +1,244 @@
+/* =============================================================================
+   officiel.css — Reproduction fidèle des fiches officielles MEMP (EP / EM)
+   Police serif, page A4, en-tête officiel, lignes pointillées, cases à cocher.
+   Sert à la fois pour la saisie en ligne et de gabarit pour l'export PDF.
+   ============================================================================= */
+
+:root {
+  --page-width: 21cm;            /* A4 */
+  --page-pad: 1.4cm;
+  --ink: #000;
+  --rule: 1.4px dotted #000;     /* ligne pointillée des champs */
+  --table-border: 1px solid #000;
+  --benin-green: #008751;
+  --benin-yellow: #fcd116;
+  --benin-red: #e8112d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #e9eaed;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  color: var(--ink);
+  font-size: 12.5pt;
+  line-height: 1.5;
+}
+
+/* --- Feuille A4 --------------------------------------------------------- */
+.page {
+  width: var(--page-width);
+  max-width: 100%;
+  min-height: 29.7cm;
+  margin: 24px auto;
+  padding: var(--page-pad);
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+  position: relative;
+}
+
+/* --- En-tête officiel --------------------------------------------------- */
+.entete-officielle {
+  width: 100%;
+  display: block;
+}
+.entete-officielle img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.direction {
+  font-weight: bold;
+  font-size: 12.5pt;
+  margin-top: 4px;
+}
+.direction .tirets {
+  display: block;
+  text-align: center;
+  letter-spacing: 1px;
+  margin-left: -120px;     /* aligné comme sur l'original (sous la direction) */
+  width: 240px;
+}
+
+/* --- Titre encadré ------------------------------------------------------ */
+.titre-fiche {
+  border: 1.5px solid var(--ink);
+  text-align: center;
+  font-style: italic;
+  font-weight: bold;
+  font-size: 17pt;
+  padding: 10px 6px;
+  margin: 10px 0 18px;
+}
+
+.annee-scolaire {
+  text-align: center;
+  font-weight: bold;
+  font-size: 13.5pt;
+  margin: 8px 0 6px;
+}
+.annee-scolaire input { width: 3.4em; }
+
+/* --- Titres de section -------------------------------------------------- */
+.section-titre {
+  font-weight: bold;
+  margin: 14px 0 6px;
+  font-size: 13pt;
+}
+.section-titre .num { font-weight: bold; }
+.section-titre .lib { text-decoration: underline; text-transform: uppercase; }
+
+/* --- Champs / lignes pointillées --------------------------------------- */
+.champ {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 7px 0;
+  flex-wrap: wrap;
+}
+.champ .label { white-space: nowrap; }
+
+/* input « ligne à remplir » : juste un soulignement pointillé */
+.remplir {
+  flex: 1 1 120px;
+  min-width: 80px;
+  border: none;
+  border-bottom: var(--rule);
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--ink);
+  padding: 0 3px 1px;
+  outline: none;
+}
+.remplir:focus { background: #fff7cc; }
+.remplir.court { flex: 0 0 auto; width: 7em; }
+.remplir.moyen { flex: 0 0 auto; width: 14em; }
+
+/* champ « cases » : /__/__/__/__/  (année, nombres) */
+.cases {
+  display: inline-flex;
+  border: none;
+  gap: 0;
+  vertical-align: middle;
+}
+.cases input {
+  width: 1.5em;
+  text-align: center;
+  border: none;
+  border-left: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0 1px;
+  outline: none;
+}
+.cases input:last-child { border-right: 1px solid var(--ink); }
+.cases input:focus { background: #fff7cc; }
+
+/* --- Cases à cocher (cercles de l'original) ---------------------------- */
+.choix { display: inline-flex; align-items: center; gap: 5px; margin-right: 14px; }
+.choix input[type="radio"],
+.choix input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.4px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  margin: 0;
+}
+.choix input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* --- Tableaux officiels ------------------------------------------------- */
+table.officiel {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+  font-size: 11.5pt;
+}
+table.officiel th,
+table.officiel td {
+  border: var(--table-border);
+  text-align: center;
+  padding: 3px 4px;
+  vertical-align: middle;
+}
+table.officiel th { font-weight: bold; }
+table.officiel td.libelle { text-align: left; font-weight: normal; }
+table.officiel input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+}
+table.officiel input:focus { background: #fff7cc; }
+table.officiel td.total,
+table.officiel input.total { background: #f0f0f0; font-weight: bold; }
+
+/* --- Notes de bas de page / signatures --------------------------------- */
+.note-bas { font-size: 10.5pt; margin-top: 14px; }
+.pied-page { text-align: center; font-weight: bold; margin-top: 18px; }
+.zone-signature { margin-top: 18px; }
+
+/* --- Barre d'actions (hors document, non imprimée) --------------------- */
+.barre-actions {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #1f3b57;
+  color: #fff;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  flex-wrap: wrap;
+}
+.barre-actions .titre-app { font-weight: bold; margin-right: auto; }
+.barre-actions a, .barre-actions button {
+  font: inherit;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn { background: #2e6da4; color: #fff; }
+.btn-primaire { background: var(--benin-green); color: #fff; font-weight: bold; }
+.btn-clair { background: #fff; color: #1f3b57; }
+.message { font-family: Arial, sans-serif; padding: 10px 16px; }
+.message.ok { background: #e6f4ea; color: #1e7e34; }
+.message.err { background: #fdecea; color: #b21f2d; }
+
+/* --- Responsive (tablette / mobile) ------------------------------------ */
+@media (max-width: 800px) {
+  body { font-size: 11.5pt; }
+  .page { padding: 12px; margin: 8px auto; width: 100%; }
+  .champ { flex-direction: column; align-items: stretch; gap: 2px; }
+  .champ .remplir.court, .champ .remplir.moyen { width: 100%; }
+  table.officiel { font-size: 10pt; display: block; overflow-x: auto; }
+}
+
+/* --- Impression / export PDF ------------------------------------------- */
+@media print {
+  body { background: #fff; }
+  .barre-actions, .message { display: none !important; }
+  .page { box-shadow: none; margin: 0; width: auto; }
+  .remplir:focus, .cases input:focus, table.officiel input:focus { background: transparent; }
+  @page { size: A4; margin: 1.2cm; }
+}

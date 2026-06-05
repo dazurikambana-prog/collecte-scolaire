@@ -1,0 +1,11 @@
+[project]
+name = "collecte-scolaire-backend"
+version = "0.1.0"
+description = "API de collecte des rapports de fin d'année (EP/EM) pour la Circonscription Scolaire"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "sqlalchemy==2.0.36",
+    "pydantic[email]==2.10.4",
+]
